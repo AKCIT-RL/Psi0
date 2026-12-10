@@ -1,0 +1,14 @@
+# EVAL_SPEC for ovx/slurm/eval.sbatch: the intermediate checkpoints of the LHRT reproduction
+# (ovx/exp_repro_lhrt.yaml). The last one (50k, the run directory itself) is evaluated by
+# train_eval.sh right after training, with the same env, data and episodes as these lines.
+#
+#   sbatch --array=0-3%2 --export=ALL,EVAL_SPEC=ovx/slurm/evals_repro_lhrt.tsv \
+#       ovx/slurm/eval.sbatch --num-episodes 20
+#
+# The eval takes the first N episodes of --data-dir, which are training episodes: the same N for
+# every checkpoint, so the points are paired. --name keeps each checkpoint in its own output group.
+
+--model repro_lhrt_batch16/checkpoint-10000 --name repro_lhrt_batch16_ckpt10k --env-id simple/G1WholebodyLocomotionPickTotesShelfToTableMirrorTeleop-v0 --data-dir G1WB_PickToteShelfToTable_LHRTPsi0
+--model repro_lhrt_batch16/checkpoint-20000 --name repro_lhrt_batch16_ckpt20k --env-id simple/G1WholebodyLocomotionPickTotesShelfToTableMirrorTeleop-v0 --data-dir G1WB_PickToteShelfToTable_LHRTPsi0
+--model repro_lhrt_batch16/checkpoint-30000 --name repro_lhrt_batch16_ckpt30k --env-id simple/G1WholebodyLocomotionPickTotesShelfToTableMirrorTeleop-v0 --data-dir G1WB_PickToteShelfToTable_LHRTPsi0
+--model repro_lhrt_batch16/checkpoint-40000 --name repro_lhrt_batch16_ckpt40k --env-id simple/G1WholebodyLocomotionPickTotesShelfToTableMirrorTeleop-v0 --data-dir G1WB_PickToteShelfToTable_LHRTPsi0

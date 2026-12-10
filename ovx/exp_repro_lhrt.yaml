@@ -1,0 +1,14 @@
+# Reproduction of the GR00T N1.7 run that trained AKCITWMOPOC/gr00tn1d7_G1WB_PickToteShelfToTable_LHRTPsi0
+# (branch batch16), on the dataset G1WB_PickToteShelfToTable_LHRTPsi0 from nvidia/GR00T-N1.7-3B.
+#
+# That run's experiment_cfg/conf.yaml matches the frozen recipe of ovx/bin/train.sh field by field
+# (max_steps 50000, global_batch_size 16, gradient_accumulation_steps 2, learning_rate 1e-4,
+# weight_decay 1e-5, warmup_ratio 0.05, 1 GPU, seed 42, save_steps 10000), so nothing here changes
+# the training. The only difference is retention: the recipe, like that run, keeps only the last
+# checkpoint (save_total_limit 1). Keeping all five (10k ... 50k) lets each one be evaluated, to see
+# how the policy evolves over training.
+#
+#   TRAIN_ARGS=(--max-steps 50000 --config ovx/exp_repro_lhrt.yaml)     # in train_eval.env
+
+save_steps: 10000         # same as the reference run; written out so the retention below is explicit
+save_total_limit: 5       # 10k, 20k, 30k, 40k, 50k
